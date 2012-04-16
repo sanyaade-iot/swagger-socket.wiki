@@ -1,7 +1,5 @@
 # Getting started with Swagger Socket
 
-## Enabling SwaggerSocket on the server side
-
 The first step required to use the Swagger Socket Protocol is to add, in your web.xml, the following 
 
 ```xml
@@ -30,6 +28,32 @@ This configuration is required and will enable the Swagger Socket Protocol for a
  12             return "Hello World";
  13         }
  14     }
+```
+
+Invoking that resource using the HTTP protocol would normally consist of doing
+
+```
+> curl http://127.0.0.1:8080/helloworld
+```
+
+or if you are using Javascript
+
+```javascript
+    xmlHttp = new XMLHttpRequest(); 
+    xmlHttp.onreadystatechange = // a Function to print the response;
+    xmlHttp.open( "GET", "http://127.0.0.1:8080/helloword", true );
+    xmlHttp.send( null );
+```
+
+or using JQuery
+
+```javascript
+$.get(
+    ""http://127.0.0.1:8080/helloword"",
+    function(data) {
+       // print the response
+    }
+);
 ```
 
 
