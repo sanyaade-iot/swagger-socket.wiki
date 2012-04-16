@@ -48,7 +48,7 @@ or if you are using Javascript
 or using JQuery
 
 ```javascript
-  1  $.get("127.0.0.1:8080/helloword"",
+  1  $.get("127.0.0.1:8080/helloword",
   2    function(data) {
   3       // print the response
   4    }
