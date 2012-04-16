@@ -58,7 +58,7 @@ or using JQuery
 With SwaggerSocket.js, you do it in two steps. First, you open a Swagger Socket connection
 
 ```javascript
-  1  var swaggerSocket = new jQuery.swaggersocket.SwaggerSocket().open();
+  1  var swaggerSocket = new jQuery.swaggersocket.SwaggerSocket().open("http://127.0.0.1:8080);
   2  var request = new jQuery.swaggersocket.Request()
   3         .path("/helloword")
   4         .listener(function(response) {
@@ -69,13 +69,14 @@ With SwaggerSocket.js, you do it in two steps. First, you open a Swagger Socket 
 ```
 
 The difference between the HTTP protocol and the SwaggerSocket protocol is that under the hood, Swagger Socket use the websocket protocol for communicating with the server. With HTTP, sending two requests would consist of doing something like:
+
 ```javascript
-  1  $.get("127.0.0.1:8080/helloword"",
+  1  $.get("127.0.0.1:8080/helloword",
   2    function(data) {
   3       // print the response
   4    }
   5  );
-  6  $.get("127.0.0.1:8080/helloword"",
+  6  $.get("127.0.0.1:8080/helloword",
   7    function(data) {
   8       // print the response
   9    }
