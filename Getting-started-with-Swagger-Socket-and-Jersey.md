@@ -55,17 +55,27 @@ or using JQuery
   5  );
 ```
 
-With SwaggerSocket.js, you do it in two steps. First, you open a Swagger Socket connection
+With SwaggerSocket.js, you open a Swagger Socket connection and once the server accepted the handshake, you create a Request and send it. 
 
 ```javascript
-  1  var swaggerSocket = new jQuery.swaggersocket.SwaggerSocket().open("http://127.0.0.1:8080);
-  2  var request = new jQuery.swaggersocket.Request()
-  3         .path("/helloword")
-  4         .listener(function(response) {
-  5             // print the response using response.getData()
-  6         });
-  7  
-  8  swaggerSocket.send(request); 
+  1 new jQuery.swaggersocket.SwaggerSocket()
+  2         .open(document.location.toString(),
+  3            function(swaggerSocket, r) {
+  4
+  5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
+  6                 ss.onResponse = function(r) {
+  7                     // print the response
+  8                 };
+  9
+ 10                 var request = new jQuery.swaggersocket.Request()
+ 11                         .method("GET")
+ 12                         .path('/helloworld')
+ 13                         .listener(ss);
+ 14
+ 15                 swaggerSocket.send(request);
+ 16             } 
+ 17         }
+ 18  ); 
 ```
 
 The difference between the HTTP protocol and the SwaggerSocket protocol is that under the hood, Swagger Socket use the websocket protocol for communicating with the server. With HTTP, sending two requests would consist of doing something like:
@@ -98,20 +108,25 @@ With SwaggerSocket, you can do
 e.g invoke the **send** method twice. But a better way would consist of using an array to batch requests
 
 ```javascript
-  1  var swaggerSocket = new jQuery.swaggersocket.SwaggerSocket().open("http://127.0.0.1:8080");
-  2  var requests = new Array(); 
-  3  requests[1] = new jQuery.swaggersocket.Request()
-  4                 .path("/helloword")
-  5                 .listener(function(response) {
-  6                    // print the response using response.getData()
-  7                  });
-  8  requests[2] = new jQuery.swaggersocket.Request()
-  9                 .path("/helloword")
- 10                 .listener(function(response) {
- 11                    // print the response using response.getData()
- 12                  }); 
- 13 
- 14  swaggerSocket.send(requests); 
+  1 new jQuery.swaggersocket.SwaggerSocket()
+  2         .open(document.location.toString(),
+  3            function(swaggerSocket, r) {
+  4
+  5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
+  6                 ss.onResponse = function(r) {
+  7                     // print the response
+  8                 };
+  9                 var requests = new Array();
+ 10                 request[0] = new jQuery.swaggersocket.Request()
+ 11                         .method("GET")
+ 12                         .path('/helloworld')
+ 13                         .listener(ss);
+ 14                 request[1] = request[0];
+ 15
+ 16                 swaggerSocket.send(requests);
+ 16             } 
+ 18         }
+ 19  );
 ```
 
 This time the two requests will be sent simultaneously and on the server side processed asynchronously. 
@@ -128,5 +143,4 @@ You can also use our Swagger Socket Scala Client to invoke REST resources. As si
   7     }
   8   })  
 ```
-
 
