@@ -54,7 +54,7 @@ With SwaggerSocket.js, you open a Swagger Socket connection and once the server 
 
 ```javascript
   1 new jQuery.swaggersocket.SwaggerSocket()
-  2         .open(document.location.toString(),
+  2         .open("http://127.0.0.1:8080/",
   3            function(swaggerSocket, r) {
   4
   5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
@@ -91,14 +91,24 @@ The difference between the HTTP protocol and the SwaggerSocket protocol is that 
 With SwaggerSocket, you can do
 
 ```javascript
-  1  var swaggerSocket = new jQuery.swaggersocket.SwaggerSocket().open("http://127.0.0.1:8080");
-  2  var request = new jQuery.swaggersocket.Request()
-  3         .path("/helloword")
-  4         .listener(function(response) {
-  5             // print the response using response.getData()
-  6         });
-  7  
-  8  swaggerSocket.send(request).send(request); 
+  1 new jQuery.swaggersocket.SwaggerSocket()
+  2         .open("http://127.0.0.1:8080/",
+  3            function(swaggerSocket, r) {
+  4
+  5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
+  6                 ss.onResponse = function(r) {
+  7                     // print the response
+  8                 };
+  9
+ 10                 var request = new jQuery.swaggersocket.Request()
+ 11                         .method("GET")
+ 12                         .path('/helloworld')
+ 13                         .listener(ss);
+ 14
+ 15                 swaggerSocket.send(request).send(request);
+ 16             } 
+ 17         }
+ 18  );
 ```
 e.g invoke the **send** method twice. But a better way would consist of using an array to batch requests
 
