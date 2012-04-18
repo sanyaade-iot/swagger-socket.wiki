@@ -1,6 +1,6 @@
-# Getting started with Swagger Socket and Jersey
+# Getting started with SwaggerSocket and Jersey
 
-The first step required to use the Swagger Socket Protocol is to add, in your web.xml, the following 
+The first step required to use the SwaggerSocket Protocol is to add, in your web.xml, the following 
 
 ```xml
     <servlet>
@@ -11,7 +11,7 @@ The first step required to use the Swagger Socket Protocol is to add, in your we
     </servlet>
 ```
 
-This configuration is required and will enable the Swagger Socket Protocol for any existing REST application that were written using the [Jersey Framework](http://jersey.java.net/). It is important to note that any existing application will works as it is, without any modifications. A REST resource usually looks like:
+This configuration is required and will enable the SwaggerSocket Protocol for any existing REST application that was written using the [Jersey Framework](http://jersey.java.net/). It is important to note that any existing application will work as is, without any modifications. A REST resource usually looks like:
 
 ```scala
   1  // The Java or Scala class will be hosted at the URI path "/helloworld"
@@ -50,7 +50,7 @@ or using JQuery
   5  );
 ```
 
-With SwaggerSocket.js, you open a Swagger Socket connection and once the server accepted the handshake, you create a Request and send it. 
+With SwaggerSocket.js, you open a SwaggerSocket connection and once the server accepted the handshake, you create a Request and send it. 
 
 ```javascript
   1 new jQuery.swaggersocket.SwaggerSocket()
@@ -73,7 +73,7 @@ With SwaggerSocket.js, you open a Swagger Socket connection and once the server 
  18  ); 
 ```
 
-The difference between the HTTP protocol and the SwaggerSocket protocol is that under the hood, Swagger Socket use the websocket protocol for communicating with the server. With HTTP, sending two requests would consist of doing something like:
+The difference between the HTTP protocol and the SwaggerSocket protocol is that under the hood, SwaggerSocket uses the websocket protocol for communicating with the server. With HTTP, sending two requests would consist of doing something like:
 
 ```javascript
   1  $.get("127.0.0.1:8080/helloword",
@@ -136,7 +136,7 @@ e.g invoke the **send** method twice. But a better way would consist of using an
 
 This time the two requests will be sent simultaneously and on the server side processed asynchronously. 
 
-You can also use our Swagger Socket Scala Client to invoke REST resources. As simple as
+You can also use our SwaggerSocket Scala Client to invoke REST resources. As simple as
 
 ```scala
   1  val ss = SwaggerSocket().open("http://127.0.0.1:8080/")
