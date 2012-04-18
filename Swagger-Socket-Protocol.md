@@ -3,10 +3,11 @@
 The SwaggerSocket protocol is a JSON based protocol that runs preferably on top of the Websocket protocol, but can also be implemented using HTTP's long-polling Comet technique. The protocol workflow consists of:
 
     1. The client send an handshake request 
-    2. If the server isn't accepting the handshake, an error message with be sent back to the client with the
-    reason explaining the handshake failure.
+    2. If the server isn't accepting the handshake, an error message with be sent back to 
+       the client with the reason explaining the handshake failure.
     3. If accepted, a success message will be returned containing a unique identity.
-    4. After a successful handshake response, the client is allowed to send requests by passing back it's identity augmented with N requests.
+    4. After a successful handshake response, the client is allowed to send requests 
+       by passing back it's identity augmented with N requests.
 
 The server will asynchronously process all the requests and return response as soon as they are available. There is no guarantee the response will be returned in the same order as the requests were received. 
 
