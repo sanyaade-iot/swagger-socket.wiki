@@ -138,3 +138,4 @@ You can also use our Swagger Socket Scala Client to invoke REST resources. As si
   7     }
   8   })  
 ```
+That's all! You can browse the code [here](https://github.com/wordnik/swagger-sockets/tree/master/samples/swaggersocket-helloworld)
