@@ -1,6 +1,6 @@
 Welcome to SwaggerSocket!
 
-[SwaggerSocket Protocol Specification](SwaggerSocket Protocol)
+[SwaggerSocket Protocol Specification](Swagger Socket Protocol)
 
 [Getting Started]()
 
