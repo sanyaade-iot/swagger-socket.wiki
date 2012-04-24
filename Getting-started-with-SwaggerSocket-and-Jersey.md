@@ -18,7 +18,7 @@ This configuration is required and will enable the SwaggerSocket Protocol for an
   2  @Path("/helloworld")
   3  class HelloWorld {
   4
-  5  @Path("/")
+  5  @Path("/sayHello")
   6  @GET
   7  def get(): String = {
   8     "Swagger Socket Hello World"
@@ -28,7 +28,7 @@ This configuration is required and will enable the SwaggerSocket Protocol for an
 Invoking that resource using the HTTP protocol would normally consist of doing
 
 ```
-> curl http://127.0.0.1:8080/helloworld
+> curl http://127.0.0.1:8080/helloword/sayHello
 ```
 
 or if you are using Javascript
@@ -36,14 +36,14 @@ or if you are using Javascript
 ```javascript
   1  xmlHttp = new XMLHttpRequest(); 
   2  xmlHttp.onreadystatechange = // a Function to print the response;
-  3  xmlHttp.open( "GET", "127.0.0.1:8080/helloword", true );
+  3  xmlHttp.open( "GET", "127.0.0.1:8080/helloword/sayHello", true );
   4  xmlHttp.send( null );
 ```
 
 or using JQuery
 
 ```javascript
-  1  $.get("127.0.0.1:8080/helloword",
+  1  $.get("127.0.0.1:8080/helloword/sayHello",
   2    function(data) {
   3       // print the response
   4    }
@@ -54,7 +54,7 @@ With SwaggerSocket.js, you open a SwaggerSocket connection and once the server a
 
 ```javascript
   1 new jQuery.swaggersocket.SwaggerSocket()
-  2         .open("http://127.0.0.1:8080/",
+  2         .open("http://127.0.0.1:8080/helloworld",
   3            function(swaggerSocket, r) {
   4
   5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
@@ -64,7 +64,7 @@ With SwaggerSocket.js, you open a SwaggerSocket connection and once the server a
   9
  10                 var request = new jQuery.swaggersocket.Request()
  11                         .method("GET")
- 12                         .path('/helloworld')
+ 12                         .path('/sayHello')
  13                         .listener(ss);
  14
  15                 swaggerSocket.send(request);
@@ -76,12 +76,12 @@ With SwaggerSocket.js, you open a SwaggerSocket connection and once the server a
 The difference between the HTTP protocol and the SwaggerSocket protocol is that under the hood, SwaggerSocket uses the websocket protocol for communicating with the server. With HTTP, sending two requests would consist of doing something like:
 
 ```javascript
-  1  $.get("127.0.0.1:8080/helloword",
+  1  $.get("127.0.0.1:8080/helloword/sayHello",
   2    function(data) {
   3       // print the response
   4    }
   5  );
-  6  $.get("127.0.0.1:8080/helloword",
+  6  $.get("127.0.0.1:8080/helloword/sayHello",
   7    function(data) {
   8       // print the response
   9    }
@@ -92,7 +92,7 @@ With SwaggerSocket, you can do
 
 ```javascript
   1 new jQuery.swaggersocket.SwaggerSocket()
-  2         .open("http://127.0.0.1:8080/",
+  2         .open("http://127.0.0.1:8080/hellworld",
   3            function(swaggerSocket, r) {
   4
   5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
@@ -102,7 +102,7 @@ With SwaggerSocket, you can do
   9
  10                 var request = new jQuery.swaggersocket.Request()
  11                         .method("GET")
- 12                         .path('/helloworld')
+ 12                         .path('/sayHello')
  13                         .listener(ss);
  14
  15                 swaggerSocket.send(request).send(request);
@@ -114,7 +114,7 @@ e.g invoke the **send** method twice. But a better way would consist of using an
 
 ```javascript
   1 new jQuery.swaggersocket.SwaggerSocket()
-  2         .open(document.location.toString(),
+  2         .open("http://127.0.0.1:8080/hellworld",
   3            function(swaggerSocket, r) {
   4
   5                 var ss = new jQuery.swaggersocket.SwaggerSocketListener();
@@ -124,7 +124,7 @@ e.g invoke the **send** method twice. But a better way would consist of using an
   9                 var requests = new Array();
  10                 request[0] = new jQuery.swaggersocket.Request()
  11                         .method("GET")
- 12                         .path('/helloworld')
+ 12                         .path('/sayhello')
  13                         .listener(ss);
  14                 request[1] = request[0];
  15
@@ -139,9 +139,9 @@ This time the two requests will be sent simultaneously and on the server side pr
 You can also use our SwaggerSocket Scala Client to invoke REST resources. As simple as
 
 ```scala
-  1  val ss = SwaggerSocket().open("http://127.0.0.1:8080/")
+  1  val ss = SwaggerSocket().open("http://127.0.0.1:8080/helloworld")
   2  ss.send(new Request.Builder()
-  3   .path("/helloworld")
+  3   .path("/sayHello")
   4   .build(), new SwaggerSocketListener() {
   5  	override def message(r: Request, s: Response) {
   6        // print the response using response.getData()
