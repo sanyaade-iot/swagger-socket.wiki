@@ -1,4 +1,4 @@
-The [SwaggerSocket](http://github.com/wordnik/swagger-sockets) protocol is a JSON based protocol that runs preferably on top of the Websocket protocol, but can also be implemented using HTTP's long-polling Comet technique. The protocol workflow consists of:
+The [SwaggerSocket](http://github.com/wordnik/swaggersocket) protocol is a JSON based protocol that runs preferably on top of the Websocket protocol, but can also be implemented using HTTP's long-polling Comet technique. The protocol workflow consists of:
 
     1. The client sends a handshake request 
     2. If the server doesn't accept the handshake, an error message with be sent back to 
