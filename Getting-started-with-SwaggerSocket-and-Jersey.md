@@ -1,6 +1,24 @@
 # Getting started with SwaggerSocket and Jersey
 
-The first step required to use the SwaggerSocket Protocol is to add, in your web.xml, the following 
+The following dependencies are required to build a SwaggerSocket application (it is recommended to use Maven or SBT)
+
+```xml
+     <!-- Server side -->
+     <dependency>
+         <groupId>com.wordnik</groupId>
+         <artifactId>swaggersocket</artifactId>
+         <version>1.0.0</version>
+      </dependency>
+     <!-- Client side -->
+     <dependency>
+         <groupId>com.wordnik</groupId>
+         <artifactId>swaggersocket.js</artifactId>
+         <version>1.0.0</version>
+         <type>war</type>
+      </dependency>
+```
+
+Next is to add, in your web.xml, the following 
 
 ```xml
     <servlet>
@@ -148,4 +166,4 @@ You can also use our SwaggerSocket Scala Client to invoke REST resources. As sim
   7     }
   8   })  
 ```
-That's all! You can browse the code [here](https://github.com/wordnik/swagger-sockets/tree/master/samples/swaggersocket-helloworld)
+That's all! You can browse the code [here](https://github.com/wordnik/swagger-sockets/tree/master/samples/swaggersocket-helloworld) or [download the entire sample](http://search.maven.org/remotecontent?filepath=com/wordnik/swaggersocket-helloword/1.0.0/swaggersocket-helloword-1.0.0-distribution.zip)
