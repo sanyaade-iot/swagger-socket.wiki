@@ -1,13 +1,7 @@
 # Getting started with SwaggerSocket and Jersey
 
 The following dependencies are required to build a SwaggerSocket application (it is recommended to use Maven or SBT)
-
-1. Download Maven http://maven.apache.org/download.html
-
-2. ???
-
-3.
-
+l
 ```xml
      <!-- Server side -->
      <dependency>
@@ -23,7 +17,8 @@ The following dependencies are required to build a SwaggerSocket application (it
          <type>war</type>
       </dependency>
 ```
-4. Next is to add, in your web.xml, the following 
+
+Next is to add, in your web.xml, the following 
 
 ```xml
     <servlet>
