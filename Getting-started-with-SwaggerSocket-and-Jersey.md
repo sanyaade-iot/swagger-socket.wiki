@@ -1,7 +1,7 @@
 # Getting started with SwaggerSocket and Jersey
 
 The following dependencies are required to build a SwaggerSocket application (it is recommended to use Maven or SBT)
-l
+
 ```xml
      <!-- Server side -->
      <dependency>
