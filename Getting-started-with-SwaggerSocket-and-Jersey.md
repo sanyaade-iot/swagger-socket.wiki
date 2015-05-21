@@ -6,14 +6,23 @@ The following dependencies are required to build a SwaggerSocket application (it
      <!-- Server side -->
      <dependency>
          <groupId>com.wordnik</groupId>
-         <artifactId>swaggersocket</artifactId>
-         <version>1.0.0</version>
+         <artifactId>swaggersocket-server</artifactId>
+         <version>2.0.1</version>
       </dependency>
-     <!-- Client side -->
+
+     <!-- Client side using jquery.swaggersocket.js -->
+     <dependency>
+         <groupId>com.wordnik</groupId>
+         <artifactId>swaggersocket.jquery</artifactId>
+         <version>2.0.1</version>
+         <type>war</type>
+      </dependency>
+
+     <!-- Client side using swaggersocket.js -->
      <dependency>
          <groupId>com.wordnik</groupId>
          <artifactId>swaggersocket.js</artifactId>
-         <version>1.0.0</version>
+         <version>2.0.1</version>
          <type>war</type>
       </dependency>
 ```
@@ -166,4 +175,4 @@ You can also use our SwaggerSocket Scala Client to invoke REST resources. As sim
   7     }
   8   })  
 ```
-That's all! You can browse the code [here](https://github.com/wordnik/swaggersocket/tree/master/samples/swaggersocket-helloworld) or [download the entire sample](http://search.maven.org/remotecontent?filepath=com/wordnik/swaggersocket-helloword/1.0.0/swaggersocket-helloword-1.0.0-distribution.zip)
+That's all! You can browse the code [here](https://github.com/swagger-api/swagger-socket/tree/master/samples/swaggersocket-helloworld) or [download the entire sample as distribution.zip](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22com.wordnik%22%20AND%20a%3A%22swaggersocket-sample-helloword%22)

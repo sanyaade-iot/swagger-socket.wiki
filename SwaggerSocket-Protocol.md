@@ -21,7 +21,6 @@ The client is allowed to handshake and invoke a resources root path at the same 
         "handshake" : {
             "protocolVersion" : "1.0",
             "protocolName" : "SwaggerSocket",
-            "dataFormat" : "JSON",
             "identity" : 0,
             "path" : "/any_url",
             "method" : "GET",
@@ -47,8 +46,8 @@ If the server accepts the handshake, a message will be returned to the client us
     {
         "identity" : "some_unique_uuid_generated_by_the_server",
         "status" : {
-            "code" : "value",
-            "reasonPhrase" : "reason"
+            "statusCode" : "code",
+            "reasonPhrase" : "phrase"
         }
     }
 ```
@@ -59,8 +58,8 @@ If the server doesn't accept the handshake, the following message will be return
     {
         "identity" : "some_unique_uuid_generated_by_the_server",
         "status" : {
-            "code" : "value",
-            "reasonPhrase" : "reason"
+            "statusCode" : "code",
+            "reasonPhrase" : "phrase"
         }
     }
 ```
@@ -69,7 +68,7 @@ On a successful handshake, the client is now allowed to send requests using its 
 
 ```json
     {
-        "identity" : some_unique_uuid_generated_by_the_server,
+        "identity" : "some_unique_uuid_generated_by_the_server",
         "requests" : [
             {
                 "uuid" : 0,
@@ -93,15 +92,33 @@ On a successful handshake, the client is now allowed to send requests using its 
     }
 ```
 
+In the above POST request, the content-type is set in the headers property. Alternatively, it can be directly set in the dataFormat property as in
+
+```json
+    {
+        "identity" : "some_unique_uuid_generated_by_the_server",
+        "requests" : [
+            {
+                "uuid" : 0,
+                "method" : "POST",
+                "path" : "/any_url/",
+                "dataFormat" : "text/plain",
+                "messageBody" : "Swagger Socket Protocol is cool"
+            }
+        ]
+    }
+```
+
 The server will process the set of requests and may send responses as they come, or wait for all responses to be available before sending back the final, aggregated set of responses, in the form of:
 
 ```json
     {
-        "identity" : some_unique_uuid_generated_by_the_server,
+        "identity" : "some_unique_uuid_generated_by_the_server",
         "responses" : [
             {
                 "uuid" : 0,
-                "status" : "status",
+                "statusCode" : "code",
+                "reasonPhrase" : "phrase",
                 "path" : "path",
                 "headers" : [
                     {
@@ -118,30 +135,13 @@ The server will process the set of requests and may send responses as they come,
 If the server is unable to process the request(s), and error message must be sent back to cancel the current transaction:
 
 ```json
-    {
-        "identity" : "some_unique_uuid_generated_by_the_server",
-        "status" : {
-            "code" : 500,
-            "reasonPhrase" : "reason"
-        }
-    }
-```
-
-Individual response's status codes may also be used to inform the client of a request failure:
-
-```json
     "responses" : [
         {
-            "uuid" : some_unique_uuid_generated_by_the_server,
-            "status" : 500,
+            "uuid" : "some_unique_uuid_generated_by_the_server",
+            "statusCode" : 500,
+            "reasonPhrase" : "Server Error",
             "path" : "path",
-            "headers" : [
-                {
-                    "name" : "name",
-                    "value" : "value"
-                }
-            ],
-            "messageBody" : "messageBody"
+            "headers" : []
         }
     ]
 ```
