@@ -21,9 +21,8 @@ The client is allowed to handshake and invoke a resources root path at the same 
         "handshake" : {
             "protocolVersion" : "1.0",
             "protocolName" : "SwaggerSocket",
-            "identity" : 0,
+            "identity" : "0",
             "path" : "/any_url",
-            "method" : "GET",
             "headers" : [
                 {
                     "name" : "name",
@@ -54,17 +53,7 @@ If the server accepts the handshake, a message will be returned to the client us
 
 If the server doesn't accept the handshake, the following message will be returned (status code will be higher than 400):
 
-```json
-    {
-        "identity" : "some_unique_uuid_generated_by_the_server",
-        "status" : {
-            "statusCode" : "code",
-            "reasonPhrase" : "phrase"
-        }
-    }
-```
-
-On a successful handshake, the client is now allowed to send requests using its identity, augmented with an array of requests. Requests will be rooted/mapped to their associate resource using the 'path' field:
+On a successful handshake, the client is now allowed to send requests using its identity, augmented with an array of requests. Requests will be rooted/mapped to their associate resource using the 'path' field and the correct operation is determined using this path and other properties:
 
 ```json
     {
@@ -99,7 +88,7 @@ In the above POST request, the content-type is set in the headers property. Alte
         "identity" : "some_unique_uuid_generated_by_the_server",
         "requests" : [
             {
-                "uuid" : 0,
+                "uuid" : "0",
                 "method" : "POST",
                 "path" : "/any_url/",
                 "dataFormat" : "text/plain",
@@ -116,7 +105,7 @@ The server will process the set of requests and may send responses as they come,
         "identity" : "some_unique_uuid_generated_by_the_server",
         "responses" : [
             {
-                "uuid" : 0,
+                "uuid" : "0",
                 "statusCode" : "code",
                 "reasonPhrase" : "phrase",
                 "path" : "path",
