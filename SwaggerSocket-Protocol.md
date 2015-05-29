@@ -66,7 +66,7 @@ On a successful handshake, the client is now allowed to send requests using its 
                 "headers" : [
                     {
                         "name" : "Content-Type",
-                        "value" : "test/plain"
+                        "value" : "text/plain"
                     }
                 ],
                 "queryStrings" : [
